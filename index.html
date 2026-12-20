@@ -95,7 +95,7 @@ svg text{fill:var(--ink2);font-size:11px}
 <main id="app" hidden>
   <div class="filters">
     <label>Date <select id="sDt"></select></label>
-    <label>Hour <select id="sHr"></select></label>
+    <label style="display:none">Hour <select id="sHr"></select></label>
     <label>Category <select id="sCat"></select></label>
     <label>Cluster Manager <select id="sCm"></select></label>
     <label>Store <select id="sStore"></select></label>
@@ -109,7 +109,7 @@ svg text{fill:var(--ink2);font-size:11px}
     <div class="card"><h2>SKU stock on hand, hour by hour <small id="skSub"></small><span class="sp"></span><button id="xSku">Export CSV</button></h2>
       <div class="filters">
         <input type="search" id="q" placeholder="Search title / KSIN" style="min-width:260px">
-        <label><input type="checkbox" id="onlyZero"> Zero at selected hour</label>
+        <label><input type="checkbox" id="onlyZero"> Zero at latest hour</label>
       </div>
       <div class="scroll" id="skTable"></div>
       <div class="legend"><span><span class="sw" style="background:var(--zeroBg)"></span>0 = not in that hour's snapshot (stock-out)</span><span class="muted">– = store had no snapshot that hour</span></div>
