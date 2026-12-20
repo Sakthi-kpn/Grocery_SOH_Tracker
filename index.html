@@ -236,7 +236,7 @@ function loadSheet(){
     if(!T.rows){ if(!D){$('emTitle').textContent='Could not read the sheet';$('emMsg').textContent='';$('emHelp').hidden=false;}
       else $('status').textContent+=' · refresh failed'; return; }
     for(const X of HIST.cache.values()) mergeDay(T,X);
-    D=T; $('prog').style.width='100%'; ready('Live: Google Sheet'+(failed?` (${failed} tab failed)`:'')+(HIST.dates.length?` · history: ${HIST.dates.length} day(s)`:''));
+    D=T; $('prog').style.width='100%'; ready('Live: Google Sheet'+(failed?` (${failed} tab failed)`:''));
   }
 }
 function loadFiles(files){
