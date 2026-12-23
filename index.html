@@ -122,7 +122,7 @@ svg text{fill:var(--ink2);font-size:11px}
 /* ================= CONFIG ================= */
 const CONFIG = {
   SHEET_ID: '1Zh3r3j6lxF-8cApubMh0fcrwCxtQJ3PNnnHblq3pDbw',   // SOH Tracker
-  GIDS: ['731519766'],                                         // Extract 1 (drop/add gids if tabs change)
+  GIDS: ['731519766', '1778179087'],                           // Extract 1 (today, live) + Extract 2 (yesterday)
   SOURCE: 'sheet',      // 'sheet' = live from Google Sheet (GitHub Pages) · 'local' = SOH_Data.js next to this file
   HISTORY_DIR: 'history/', // past days saved by save_soh_day.py (D-1 and older)
   REFRESH_MIN: 15,      // re-read the sheet every 15 min (sheet itself refreshes hourly)
