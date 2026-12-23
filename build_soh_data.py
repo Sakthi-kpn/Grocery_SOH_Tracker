@@ -21,7 +21,6 @@ import sys
 import time
 from datetime import date, datetime
 
-from openpyxl import load_workbook
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get("SOH_ROOT", HERE)          # folder that holds data/ and history/
@@ -104,6 +103,7 @@ def sheets_of(path):
         with open(path, newline="", encoding="utf-8-sig") as fh:
             yield os.path.basename(path), iter(list(csv.reader(fh)))
         return
+    from openpyxl import load_workbook          # only needed for .xlsx files
     wb = load_workbook(path, read_only=True, data_only=True)
     for ws in wb.worksheets:
         yield ws.title, ws.iter_rows(values_only=True)
@@ -191,7 +191,7 @@ def main():
         os.remove(os.path.join(HIST_DIR, f"{d}.json"))
         print("  removed old day", d)
     with open(os.path.join(HIST_DIR, "index.json"), "w", encoding="utf-8") as fh:
-        json.dump({"dates": keep, "updated": datetime.now().strftime("%d-%b-%Y %H:%M")}, fh)
+        json.dump({"dates": keep}, fh)          # same output on laptop and GitHub -> no pull conflicts
 
     print(f"\nHistory now has {len(keep)} day(s): {', '.join(sorted(keep))}")
     print(f"Done in {time.time() - t0:.0f}s.")

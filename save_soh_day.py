@@ -18,7 +18,8 @@ ROOT = os.environ.get("SOH_ROOT", HERE)
 SHEET_ID = "1Zh3r3j6lxF-8cApubMh0fcrwCxtQJ3PNnnHblq3pDbw"
 GID = "1778179087"                     # Extract 2 = yesterday (D-1)
 DATA_DIR = os.path.join(ROOT, "data")
-LOG = os.path.join(ROOT, "save_soh_day.log")
+# GitHub keeps save_soh_day.log in the repo; the laptop writes its own (not uploaded) log
+LOG = os.path.join(ROOT, "save_soh_day.log" if os.environ.get("GITHUB_ACTIONS") else "save_soh_day_local.log")
 
 
 def log(msg):

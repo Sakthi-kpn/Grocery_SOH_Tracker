@@ -1,0 +1,5 @@
+# Saved data files are compared byte-for-byte (no line-ending conversion),
+# so the laptop save and the GitHub save never look different.
+data/** -text
+history/** -text
+*.log -text
